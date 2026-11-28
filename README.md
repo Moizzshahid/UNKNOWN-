@@ -2,19 +2,29 @@
  
 UNKNOWN® is an independent digital creative platform for discovery, interaction, creative making and experimental storytelling.
 
-## The four departments
+## Explore the four departments
 
-- **Archive / Discover** — searchable editorial notes, category filters and in-page reading views.
-- **Playground / Interact** — pointer- and touch-responsive experiments with adjustable intensity, pause and reset controls.
-- **The Lab / Create** — procedural orbit, grid and organic generators with adjustable element count, scale, rotation, colour systems and PNG export.
-- **The Unknown / Experience** — an interactive 3D object and a short three-part experience with pointer response and direct fragment navigation.
+- **Archive / Discover** — searchable editorial notes, category filters, reading views and a locally saved reading list.
+- **Playground / Interact** — four pointer- and touch-responsive experiments with intensity controls, pause and reset.
+- **The Lab / Create** — procedural orbit, grid and organic generators with adjustable element count, scale, rotation, monochrome colour systems and PNG export.
+- **The Unknown / Experience** — a real-time 3D architectural study with pointer-responsive movement and three navigable fragments.
 
-The **Studio** is a practical creative workspace alongside the four departments:
+## Studio
+
+A browser-based creative workspace with:
 - Poster maker
 - Pattern lab
 - Colour systems
 - Type specimen
+- Live canvas preview, adjustable layouts and typography
 - Local save/restore of the current setup and PNG export
+
+## Design direction
+
+- Restrained monochrome palette, editorial typography and generous negative space.
+- Interactions are purposeful: pointer movement, keyboard focus, saved reading, local presets and export.
+- Responsive layouts with reduced-motion fallbacks.
+- Local-first: no account, paid API or database required for the current experience.
 
 ## Technology
 
@@ -22,7 +32,7 @@ The **Studio** is a practical creative workspace alongside the four departments:
 - CSS and Framer Motion
 - Three.js / React Three Fiber for the 3D experience
 - HTML Canvas API for generative artwork and browser-side PNG export
-- Static TypeScript content; no account or database required for the current experience
+- Static TypeScript content and browser local storage
 
 ## Local development
 
@@ -33,15 +43,6 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Project principles
-
-- Useful interactions before feature count.
-- Every visible control should have a real action.
-- Responsive layouts and touch-friendly interaction.
-- Reduced-motion support for animated experiences.
-- Exportable work, not decorative mockups.
-- Local-first by default; no paid APIs or account required.
-
 ## Release status
 
-This is an active creative platform. Build status and browser/device QA should be checked for each release; deployment readiness alone is not a substitute for hands-on testing.
+UNKNOWN® is an active creative platform. A successful deployment build is not a substitute for browser/device QA. Check each route, interaction, keyboard path and mobile layout before promoting a preview to production.
