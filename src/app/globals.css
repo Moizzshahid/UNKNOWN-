@@ -107,3 +107,59 @@
 @media(max-width:950px){.portal-stage{min-height:330px}.portal-structure{width:80%}}
 @media(max-width:650px){.portal-stage{height:340px;min-height:340px;margin-top:8px}.portal-structure{width:100%;height:82%}.portal-frame-front{inset:18% 14%}.portal-coordinate-left{left:10px}.portal-coordinate-right{right:10px;bottom:18%}.portal-topline,.portal-bottomline{left:12px;right:12px;font-size:6px}.portal-topline{top:13px}.portal-bottomline{bottom:12px}}
 @media(prefers-reduced-motion:reduce){.portal-frame,.portal-frame-front,.portal-frame-back,.portal-frame-mid{transition:none}}
+
+/* UNKNOWN® — unified monochrome design system */
+:root{--paper:#f5f5f1;--ink:#171916;--muted:#777b73;--line:rgba(23,25,22,.16);--coral:#777e74;--blue:#c7cbc3;--lime:#daddd5;--violet:#aeb3aa;--u-paper:#f5f5f1;--u-ink:#171916;--u-muted:#777b73;--u-line:rgba(23,25,22,.16)}
+::selection{background:#171916;color:#f5f5f1}
+.unknown-header,.site-header{background:#f5f5f1;border-color:var(--line)}
+.unknown-hero{background:#f5f5f1}
+.unknown-kicker i{background:#171916}
+.unknown-primary{background:#171916;color:#f5f5f1;border-color:#171916}
+.unknown-primary:hover{background:#444942}
+.unknown-secondary,.promo-copy>a,.about-enter{border-color:#777b73}
+.unknown-intro,.unknown-departments,.unknown-studio-promo,.unknown-closing,.unknown-footer{background:#f5f5f1}
+.unknown-department{background:#efefea;border-color:#d7d8d1}
+.unknown-department:hover{background:#e6e7e1;transform:translateY(-4px)}
+.department-art-object{color:#252923}
+.department-art-rings{border-color:#858b81}
+.archive-page,.playground-page,.lab-page,.about-page{background:#f5f5f1;color:#171916}
+.subpage-top{border-color:var(--line)}
+.subpage-top>a:last-child,.eyebrow,.archive-entry-meta,.archive-result-count{color:#777b73}
+.archive-tools label,.archive-tools .filter,.experiment-choice,.playground-controls button,.lab-style-picker button,.lab-copy,.lab-actions button{border-color:#c9ccc5}
+.archive-tools label{background:#fff}
+.archive-tools .filter.active,.experiment-choice.selected{background:#171916;color:#f5f5f1;border-color:#171916}
+.archive-entry-button{background:#f5f5f1;color:#171916;text-align:left}
+.archive-entry-button:hover h2{transform:translateX(4px)}
+.archive-entry-button h2{transition:transform .2s}
+.entry-art,.archive-modal-art{background:#e6e7e1!important;filter:grayscale(1)}
+.entry-art i,.entry-art b,.archive-modal-art i,.archive-modal-art b{border-color:#646b62!important;box-shadow:none!important}
+.entry-art b{background:transparent!important}
+.archive-modal-backdrop{background:#101210c9}
+.archive-modal{background:#f5f5f1;color:#171916}
+.playground-page .experiment-stage{background:#e7e8e2;border:1px solid #d0d2cb}
+.experiment-choice{background:transparent;color:#171916}
+.experiment-choice small,.experiment-instructions p{color:#777b73}
+.play-field i{filter:grayscale(1)}
+.playground-controls button:hover,.lab-style-picker button:hover,.lab-copy:hover,.lab-actions button:hover{background:#171916;color:#f5f5f1}
+.lab-workspace-rich .lab-canvas{background:#e7e8e2;border:1px solid #d0d2cb}
+.lab-workspace-rich .lab-controls{background:#f5f5f1}
+.lab-style-picker button.selected{background:#171916;color:#f5f5f1}
+.lab-workspace-rich .lab-controls input[type=range],.playground-controls input{accent-color:#343a33}
+.lab-palette-picker button.selected{border-color:#171916}
+.studio-app{background:#f5f5f1;color:#171916}
+.studio-bar,.studio-sidebar,.studio-inspector,.studio-toolbar,.studio-footer{border-color:#d0d2cb}
+.studio-mode.active{background:#171916;color:#f5f5f1}
+.studio-mode.active small,.studio-mode.active>span{color:#c9ccc5}
+.studio-preview{background:#e7e8e2}
+.studio-toolbar button,.inspector-action{border-color:#c9ccc5;color:#171916}
+.export-action{background:#171916;color:#f5f5f1}
+.studio-app input[type=range]{accent-color:#343a33}
+.unknown-experience-page{background:#101210;color:#f5f5f1}
+.unknown-experience-header{border-color:#ffffff25}
+.scene-copy p{color:#c7c9c2}
+.scene-next{border-color:#bfc3ba}
+.scene-index button.active{background:#f5f5f1}
+.scene-interact{background:#f5f5f11a;border-color:#f5f5f166}
+.about-principles span{color:#777b73}
+@media(hover:hover){.unknown-department,.archive-entry-button,.experiment-choice,.studio-mode{transition:background .22s,border-color .22s,transform .22s,color .22s}}
+@media(prefers-reduced-motion:reduce){.unknown-department,.archive-entry-button,.experiment-choice,.studio-mode{transition:none}}
