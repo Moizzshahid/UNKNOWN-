@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Download, Shuffle, RotateCcw, Copy, Check, ArrowLeft, Sparkles } from "lucide-react";
+import { Download, Shuffle, RotateCcw, Copy, Check, ArrowLeft, Sparkles, Bookmark, History } from "lucide-react";
 
 type Mode = "poster" | "pattern" | "palette" | "type";
 const palettes = [
@@ -32,7 +32,7 @@ export default function Studio(){
  const [format,setFormat]=useState("portrait");
  const [paletteIndex,setPaletteIndex]=useState(0);
  const [copied,setCopied]=useState(false);
- const [notice,setNotice]=useState("YOUR WORK STAYS IN THIS BROWSER");
+ const [notice,setNotice]=useState("YOUR WORK STAYS IN THIS BROWSER");\n const [hasSaved,setHasSaved]=useState(false);
  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("tool");if(requested==="poster"||requested==="pattern"||requested==="palette"||requested==="type")setMode(requested)},[]);
  const draw=useCallback(()=>{
   const c=canvas.current;if(!c)return;const ctx=c.getContext("2d");if(!ctx)return;
@@ -63,7 +63,7 @@ export default function Studio(){
   }
  },[mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex]);
  useEffect(()=>{draw()},[draw]);
- const download=()=>{const c=canvas.current;if(!c)return;const a=document.createElement("a");a.download="unknown-studio-"+mode+".png";a.href=c.toDataURL("image/png");a.click();setNotice("PNG EXPORTED — READY TO USE")};
+ const saveSetup=()=>{try{localStorage.setItem("unknown-studio-setup",JSON.stringify({mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex}));setHasSaved(true);setNotice("SETUP SAVED IN THIS BROWSER")}catch{setNotice("COULD NOT SAVE SETUP")}};\n const restoreSetup=()=>{try{const raw=localStorage.getItem("unknown-studio-setup");if(!raw){setNotice("NO SAVED SETUP YET");return}const v=JSON.parse(raw);if(v.mode)setMode(v.mode);if(v.title)setTitle(v.title);if(v.subtitle)setSubtitle(v.subtitle);if(v.bg)setBg(v.bg);if(v.ink)setInk(v.ink);if(v.accent)setAccent(v.accent);if(Number.isFinite(v.density))setDensity(v.density);if(Number.isFinite(v.seed))setSeed(v.seed);if(Number.isFinite(v.fontScale))setFontScale(v.fontScale);if(v.format)setFormat(v.format);if(Number.isFinite(v.paletteIndex))setPaletteIndex(v.paletteIndex);setNotice("SAVED SETUP RESTORED")}catch{setNotice("SAVED SETUP COULD NOT BE READ")}};\n const download=()=>{const c=canvas.current;if(!c)return;const a=document.createElement("a");a.download="unknown-studio-"+mode+".png";a.href=c.toDataURL("image/png");a.click();setNotice("PNG EXPORTED — READY TO USE")};
  const randomize=()=>{setSeed(s=>s+1);setPaletteIndex(p=>(p+1)%palettes.length);setNotice("NEW VARIATION GENERATED")};
  const copyPalette=async()=>{const value=palettes[paletteIndex].join(", ");try{await navigator.clipboard.writeText(value);setCopied(true);setTimeout(()=>setCopied(false),1500)}catch{setNotice(value)}};
  return <main className="studio-app">
@@ -72,7 +72,7 @@ export default function Studio(){
   <div className="studio-shell">
    <aside className="studio-sidebar"><span className="eyebrow">YOUR WORKBENCH</span>{modes.map((m,i)=><button key={m.id} className={mode===m.id?"studio-mode active":"studio-mode"} onClick={()=>setMode(m.id)}><span>0{i+1}</span><div><strong>{m.label}</strong><small>{m.desc}</small></div><b>↗</b></button>)}<div className="studio-sidebar-note"><Sparkles size={15}/><p>Start with a preset. Make a few changes. See what happens.</p></div></aside>
    <section className="studio-main">
-    <div className="studio-toolbar"><span>{modes.find(m=>m.id===mode)?.label.toUpperCase()} <i>/ LIVE PREVIEW</i></span><div><button onClick={randomize}><Shuffle size={14}/> VARIATE</button><button onClick={()=>{setSeed(7);setDensity(22);setFontScale(1);setBg("#f2644b");setInk("#171816");setAccent("#f6c85f");setPaletteIndex(0);setNotice("SETTINGS RESET")}}><RotateCcw size={14}/> RESET</button></div></div>
+    <div className="studio-toolbar"><span>{modes.find(m=>m.id===mode)?.label.toUpperCase()} <i>/ LIVE PREVIEW</i></span><div><button onClick={randomize}><Shuffle size={14}/> VARIATE</button><button onClick={saveSetup}><Bookmark size={14}/> SAVE SETUP</button><button onClick={restoreSetup}><History size={14}/> RESTORE</button><button onClick={()=>{setSeed(7);setDensity(22);setFontScale(1);setBg("#f2644b");setInk("#171816");setAccent("#f6c85f");setPaletteIndex(0);setNotice("SETTINGS RESET")}}><RotateCcw size={14}/> RESET</button></div></div>
     <div className="studio-preview"><canvas ref={canvas}/><div className="preview-label">LIVE CANVAS <span>{format.toUpperCase()} / PNG</span></div></div>
     <div className="studio-status"><span><i/> {notice}</span><span>CHANGES RENDER IN REAL TIME</span></div>
    </section>
