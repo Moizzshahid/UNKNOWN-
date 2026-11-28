@@ -33,6 +33,7 @@ export default function Studio(){
  const [paletteIndex,setPaletteIndex]=useState(0);
  const [copied,setCopied]=useState(false);
  const [notice,setNotice]=useState("YOUR WORK STAYS IN THIS BROWSER");
+ useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("tool");if(requested==="poster"||requested==="pattern"||requested==="palette"||requested==="type")setMode(requested)},[]);
  const draw=useCallback(()=>{
   const c=canvas.current;if(!c)return;const ctx=c.getContext("2d");if(!ctx)return;
   const W=format==="square"?900:format==="landscape"?1200:840,H=format==="square"?900:format==="landscape"?840:1120;
