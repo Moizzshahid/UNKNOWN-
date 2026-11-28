@@ -67,7 +67,7 @@ MATTER.");
   }
  },[mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex]);
  useEffect(()=>{draw()},[draw]);
- const saveSetup=()=>{try{localStorage.setItem("unknown-studio-setup",JSON.stringify({mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex}));setHasSaved(true);setNotice("SETUP SAVED IN THIS BROWSER")}catch{setNotice("COULD NOT SAVE SETUP")}};
+ const saveSetup=()=>{try{localStorage.setItem("unknown-studio-setup",JSON.stringify({mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex}));setNotice("SETUP SAVED IN THIS BROWSER")}catch{setNotice("COULD NOT SAVE SETUP")}};
  const restoreSetup=()=>{try{const raw=localStorage.getItem("unknown-studio-setup");if(!raw){setNotice("NO SAVED SETUP YET");return}const v=JSON.parse(raw);if(v.mode)setMode(v.mode);if(v.title)setTitle(v.title);if(v.subtitle)setSubtitle(v.subtitle);if(v.bg)setBg(v.bg);if(v.ink)setInk(v.ink);if(v.accent)setAccent(v.accent);if(Number.isFinite(v.density))setDensity(v.density);if(Number.isFinite(v.seed))setSeed(v.seed);if(Number.isFinite(v.fontScale))setFontScale(v.fontScale);if(v.format)setFormat(v.format);if(Number.isFinite(v.paletteIndex))setPaletteIndex(v.paletteIndex);setNotice("SAVED SETUP RESTORED")}catch{setNotice("SAVED SETUP COULD NOT BE READ")}};
  const download=()=>{const c=canvas.current;if(!c)return;const a=document.createElement("a");a.download="unknown-studio-"+mode+".png";a.href=c.toDataURL("image/png");a.click();setNotice("PNG EXPORTED — READY TO USE")};
  const randomize=()=>{setSeed(s=>s+1);setPaletteIndex(p=>(p+1)%palettes.length);setNotice("NEW VARIATION GENERATED")};
