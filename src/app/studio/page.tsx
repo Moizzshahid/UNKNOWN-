@@ -56,7 +56,7 @@ export default function Studio(){
    ctx.fillStyle=ink;ctx.font="500 20px monospace";ctx.fillText("UNKNOWN®     /     STUDIO 001",55,65);
    const lines=title.split("\n");const base=mode==="type"?Math.min(W,H)*.16:Math.min(W,H)*.12;
    ctx.font="900 "+Math.round(base*fontScale)+"px Arial";
-   const lineH=base*1.05;let y=H*.48-(lines.length*lineH)/2;
+   const lineH=base*1.05;const y=H*.48-(lines.length*lineH)/2;
    lines.forEach((line,i)=>{ctx.fillStyle=i===lines.length-1?accent:ink;ctx.fillText(line.toUpperCase(),55,y+i*lineH,W-100)});
    ctx.fillStyle=ink;ctx.font="500 17px monospace";ctx.fillText(subtitle.toUpperCase(),55,H-105);
    ctx.fillRect(55,H-80,W-110,2);ctx.font="14px monospace";ctx.fillText("A STUDY IN FORM, TYPE & EXPRESSION",55,H-45);ctx.textAlign="right";ctx.fillText("NO. "+String(seed).padStart(3,"0"),W-55,H-45);ctx.textAlign="left";
