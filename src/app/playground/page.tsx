@@ -49,7 +49,13 @@ export default function Playground() {
         <div className="experiment-main">
           <div className={"experiment-stage experiment-stage-v2" + (paused ? " is-paused" : "")} onPointerMove={move} onPointerDown={event => { if (active === 2 || active === 1) move(event); setSeed(value => value + 1); }} style={{ "--x": point.x + "%", "--y": point.y + "%", "--strength": strength + "%", "--speed": (1.7 - speed / 100 * 1.45) + "s", "--seed": seed } as React.CSSProperties}>
             <div className={"play-field play-field-v2 field-" + active}>
-              {marks.map(i => <i key={i} style={{ "--i": i, "--total": marks.length } as React.CSSProperties} />)}
+              {marks.map(i => {
+                const angle = (i / marks.length) * Math.PI * 2;
+                const radial = 12 + ((i * 37) % 39);
+                const left = active === 0 ? 50 + Math.cos(angle * 2.7) * radial : active === 1 ? 50 + Math.cos(angle) * (18 + (i % 3) * 10) : active === 2 ? 50 + Math.cos(angle * 1.7) * radial : active === 3 ? 8 + (i % 4) * 28 : active === 4 ? 3 + (i / marks.length) * 94 : 8 + (i % 8) * 12;
+                const top = active === 0 ? 50 + Math.sin(angle * 2.7) * radial : active === 1 ? 50 + Math.sin(angle) * (18 + (i % 3) * 10) : active === 2 ? 50 + Math.sin(angle * 1.7) * radial : active === 3 ? 12 + Math.floor(i / 4) * 24 : 50 + Math.sin(i * 0.42) * 31 : 8 + Math.floor(i / 8) * 12;
+                return <i key={i} style={{ "--i": i, "--total": marks.length, "--left": left + "%", "--top": top + "%", "--angle": (i * 37) + "deg" } as React.CSSProperties} />;
+              })}
               <span className="field-focus" />
             </div>
             <div className="stage-overlay"><span>EXPERIMENT / {current.id}</span><span>INPUT&nbsp; {Math.round(point.x)} : {Math.round(point.y)}</span></div>
