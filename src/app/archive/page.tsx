@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
 const entries=[
  {id:"001",category:"FORM",tag:"Design",title:"The language of shapes",year:"2026",read:"4 MIN",desc:"A visual study of balance, tension and the spaces between.",body:"Shape is one of the first things we recognise and one of the last things we fully understand. A circle can feel still, a diagonal can suggest movement, and a broken line can create a kind of anticipation. This study looks at how simple forms create relationships through scale, rhythm and negative space.",note:"FORM STUDY / 001",visual:"shape-form"},
  {id:"002",category:"DIGITAL CULTURE",tag:"Culture",title:"Interfaces as places",year:"2026",read:"6 MIN",desc:"What changes when a screen feels less like a tool and more like a place?",body:"We spend much of our time inside interfaces, yet many are designed as if they are temporary corridors. What if a digital interface had the qualities of a place: a sense of atmosphere, a clear rhythm, room to pause and a reason to return? This note explores the emotional architecture of digital spaces.",note:"FIELD NOTE / 002",visual:"shape-interface"},
