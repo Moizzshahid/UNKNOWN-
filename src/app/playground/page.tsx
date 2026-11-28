@@ -53,7 +53,7 @@ export default function Playground() {
                 const angle = (i / marks.length) * Math.PI * 2;
                 const radial = 12 + ((i * 37) % 39);
                 const left = active === 0 ? 50 + Math.cos(angle * 2.7) * radial : active === 1 ? 50 + Math.cos(angle) * (18 + (i % 3) * 10) : active === 2 ? 50 + Math.cos(angle * 1.7) * radial : active === 3 ? 8 + (i % 4) * 28 : active === 4 ? 3 + (i / marks.length) * 94 : 8 + (i % 8) * 12;
-                const top = active === 0 ? 50 + Math.sin(angle * 2.7) * radial : active === 1 ? 50 + Math.sin(angle) * (18 + (i % 3) * 10) : active === 2 ? 50 + Math.sin(angle * 1.7) * radial : active === 3 ? 12 + Math.floor(i / 4) * 24 : 50 + Math.sin(i * 0.42) * 31 : 8 + Math.floor(i / 8) * 12;
+                const top = active === 0 ? 50 + Math.sin(angle * 2.7) * radial : active === 1 ? 50 + Math.sin(angle) * (18 + (i % 3) * 10) : active === 2 ? 50 + Math.sin(angle * 1.7) * radial : active === 3 ? 12 + Math.floor(i / 4) * 24 : active === 4 ? 50 + Math.sin(i * 0.42) * 31 : 8 + Math.floor(i / 8) * 12;
                 return <i key={i} style={{ "--i": i, "--total": marks.length, "--left": left + "%", "--top": top + "%", "--angle": (i * 37) + "deg" } as React.CSSProperties} />;
               })}
               <span className="field-focus" />
