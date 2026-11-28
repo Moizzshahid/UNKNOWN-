@@ -4,7 +4,6 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "UNKNOWN® — A space beyond the obvious",
   description: "An independent digital platform for discovery, interaction and creative experimentation.",
-  metadataBase: new URL("https://unknown.example"),
   openGraph: { title: "UNKNOWN®", description: "A space beyond the obvious.", type: "website" }
 };
 
