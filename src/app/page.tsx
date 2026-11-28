@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus, MoveUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Menu, X, MoveUpRight } from "lucide-react";
 
 const departments = [
   { n:"01", title:"THE ARCHIVE", verb:"LOOK CLOSER", desc:"A living index of ideas, visual culture and things that deserve a second look.", href:"/archive", tone:"coral", art:"archive-art" },
