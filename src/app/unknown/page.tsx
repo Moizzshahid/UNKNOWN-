@@ -129,68 +129,65 @@ const fragments = [
 export default function TheUnknown() {
   const [step, setStep] = useState(0);
   const [pulse, setPulse] = useState(0);
+  const [experience, setExperience] = useState(0);
+  const [signal, setSignal] = useState(0);
   const fragment = fragments[step];
-
-  const selectFragment = (index: number) => {
-    setStep(index);
-    setPulse(0);
-  };
+  const selectFragment = (index: number) => { setStep(index); setPulse(0); };
 
   return (
     <main className="unknown-experience-page">
       <header className="unknown-experience-header">
         <Link href="/" className="wordmark">UNKNOWN®</Link>
-        <span>04 / EXPERIENCE — INTERACTIVE STUDY</span>
+        <span>04 / EXPERIENCE — TWO INTERACTIVE WORLDS</span>
         <Link href="/">EXIT EXPERIENCE <ArrowUpRight size={13} /></Link>
       </header>
-
       <section className="unknown-scene">
         <div className="scene-grain" />
-        <div className="scene-object" onPointerMove={() => setPulse(1)}>
-          <Suspense fallback={<div className="scene-fallback" />}>
-            <Scene variant={step} pulse={pulse} />
-          </Suspense>
-          <button
-            className="scene-interact"
-            onClick={() => setPulse((value) => (value >= 5 ? 0 : value + 1))}
-            aria-label="Interact with the object"
-          >
-            CHANGE THE STRUCTURE <span>↗</span>
-          </button>
+        <div className="unknown-experience-switch">
+          <button className={experience === 0 ? "active" : ""} onClick={() => setExperience(0)}>01 / FORM STUDY</button>
+          <button className={experience === 1 ? "active" : ""} onClick={() => setExperience(1)}>02 / SIGNAL GARDEN</button>
         </div>
-
+        {experience === 0 ? (
+          <div className="scene-object" onPointerMove={() => setPulse(1)}>
+            <Suspense fallback={<div className="scene-fallback" />}>
+              <Scene variant={step} pulse={pulse} />
+            </Suspense>
+            <button className="scene-interact" onClick={() => setPulse(value => value >= 5 ? 0 : value + 1)} aria-label="Change the structure">
+              CHANGE THE STRUCTURE <span>↗</span>
+            </button>
+          </div>
+        ) : (
+          <div className="signal-garden" onPointerMove={event => {
+            const rect = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty("--sx", ((event.clientX - rect.left) / rect.width * 100) + "%");
+            event.currentTarget.style.setProperty("--sy", ((event.clientY - rect.top) / rect.height * 100) + "%");
+          }} onClick={() => setSignal(value => value + 1)}>
+            <div className="signal-grid">
+              {Array.from({ length: 96 }, (_, index) => (
+                <i key={index} style={{ "--i": index, "--x": (8 + (index % 12) * 7.6) + "%", "--y": (10 + Math.floor(index / 12) * 11.5) + "%" } as React.CSSProperties} />
+              ))}
+            </div>
+            <span className="signal-label">FIELD RESPONSE / {String(signal).padStart(3, "0")}</span>
+            <span className="signal-hint">MOVE TO DISTURB / CLICK TO RESEED</span>
+          </div>
+        )}
         <div className="scene-copy">
           <span className="eyebrow">{experience === 0 ? fragment.eyebrow : "A STUDY IN SIGNAL / RESPONSIVE FIELD"}</span>
-          <h1 key={step}>{fragment.title}</h1>
-          <p>{fragment.copy}</p>
-          <button
-            className="scene-next"
-            onClick={() => experience === 0 ? selectFragment((step + 1) % fragments.length) : setSignal(value => value + 1)}
-          >
+          <h1 key={experience + "-" + step}>{experience === 0 ? fragment.title : "A signal finds its shape."}</h1>
+          <p>{experience === 0 ? fragment.copy : "A living field of points responds to your position. Move through the space, disturb its rhythm and create a new pattern with every gesture."}</p>
+          <button className="scene-next" onClick={() => experience === 0 ? selectFragment((step + 1) % fragments.length) : setSignal(value => value + 1)}>
             {experience === 0 ? fragment.action : "RESEED THE FIELD"} <ArrowUpRight size={15} />
           </button>
         </div>
-
         <div className="scene-index">
-          <span>FRAGMENT {String(step + 1).padStart(2, "0")} / 03</span>
-          <div>
-            {fragments.map((item, index) => (
-              <button
-                key={item.title}
-                aria-label={"Go to fragment " + (index + 1)}
-                aria-current={step === index ? "step" : undefined}
-                className={step === index ? "active" : ""}
-                onClick={() => selectFragment(index)}
-              />
-            ))}
-          </div>
+          <span>{experience === 0 ? "FRAGMENT " + String(step + 1).padStart(2, "0") + " / 03" : "SIGNAL FIELD / " + String(signal).padStart(3, "0")}</span>
+          {experience === 0 && <div>{fragments.map((item, index) => (
+            <button key={item.title} aria-label={"Go to fragment " + (index + 1)} aria-current={step === index ? "step" : undefined} className={step === index ? "active" : ""} onClick={() => selectFragment(index)} />
+          ))}</div>}
         </div>
       </section>
-
       <footer className="unknown-experience-footer">
-        <Link href="/playground">
-          <ArrowLeft size={13} /> BACK TO PLAYGROUND
-        </Link>
+        <Link href="/playground"><ArrowLeft size={13} /> BACK TO PLAYGROUND</Link>
         <span>TAKE YOUR TIME / THERE IS NO WRONG WAY THROUGH.</span>
         <Link href="/archive">VISIT THE ARCHIVE ↗</Link>
       </footer>
