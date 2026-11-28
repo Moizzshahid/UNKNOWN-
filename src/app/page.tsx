@@ -23,7 +23,7 @@ function OrbitalArtwork() {
   return <div className="hero-artwork" ref={ref} aria-label="Abstract interactive sculptural artwork">
     <div className="art-noise"/><div className="art-disc disc-back"/><div className="art-disc disc-front"/>
     <div className="art-ribbon ribbon-a"/><div className="art-ribbon ribbon-b"/><div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/>
-    <div className="art-sphere"><span/></div><span className="art-index">OBJECT STUDY<br/>NO. 001 / 026</span><span className="art-coordinate">51°30'26.4"N<br/>00°07'39.0"W</span>
+    <div className="art-sphere"><span/></div><span className="art-index">OBJECT STUDY<br/>NO. 001 / 026</span><span className="art-coordinate">51°30&apos;26.4&quot;N<br/>00°07&apos;39.0&quot;W</span>
   </div>;
 }
 
