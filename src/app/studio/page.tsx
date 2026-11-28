@@ -21,9 +21,7 @@ const modes: {id:Mode;label:string;desc:string}[]=[
 export default function Studio(){
  const canvas=useRef<HTMLCanvasElement>(null);
  const [mode,setMode]=useState<Mode>("poster");
- const [title,setTitle]=useState("MAKE
-SOMETHING
-MATTER.");
+ const [title,setTitle]=useState("MAKE\\nSOMETHING\\nMATTER.");
  const [subtitle,setSubtitle]=useState("AN EXERCISE IN CREATIVE FREEDOM");
  const [bg,setBg]=useState("#f2644b");
  const [ink,setInk]=useState("#171816");
@@ -57,8 +55,7 @@ MATTER.");
    ctx.strokeStyle=ink;ctx.globalAlpha=.28;ctx.lineWidth=2;
    for(let i=0;i<8;i++){ctx.beginPath();ctx.ellipse(W*.72,H*.23,100+i*17,35+i*12,-.6,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=1;
    ctx.fillStyle=ink;ctx.font="500 20px monospace";ctx.fillText("UNKNOWN®     /     STUDIO 001",55,65);
-   const lines=title.split("
-");const base=mode==="type"?Math.min(W,H)*.16:Math.min(W,H)*.12;
+   const lines=title.split("\\n");const base=mode==="type"?Math.min(W,H)*.16:Math.min(W,H)*.12;
    ctx.font="900 "+Math.round(base*fontScale)+"px Arial";
    const lineH=base*1.05;const y=H*.48-(lines.length*lineH)/2;
    lines.forEach((line,i)=>{ctx.fillStyle=i===lines.length-1?accent:ink;ctx.fillText(line.toUpperCase(),55,y+i*lineH,W-100)});
