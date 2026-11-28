@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+const lines=["You found a quiet corner of the internet.","There is no map for this part.","Some things are better explored slowly.","Take a moment. Then begin again."];
+export default function TheUnknown(){const [step,setStep]=useState(0);return <main className="subpage unknown-page"><header className="subpage-top"><Link href="/" className="wordmark">UNKNOWN®</Link><Link href="/">← BACK HOME</Link></header><section className="unknown-experience"><span className="eyebrow">04 / EXPERIENCE — A SMALL INTERRUPTION</span><div className="unknown-symbol">?</div><p className="unknown-line" key={step}>{lines[step]}</p><button onClick={()=>setStep(s=>(s+1)%lines.length)}>{step===lines.length-1?"START OVER":"CONTINUE"} <span>↗</span></button><span className="unknown-counter">FRAGMENT {String(step+1).padStart(2,"0")} / 04</span></section></main>}
