@@ -1,27 +1,67 @@
 # UNKNOWN®
 
-UNKNOWN® is an independent, browser-based creative workspace. Its focus is practical: help people make visual assets, experiment with colour and typography, and export work they can use.
+**A space beyond the obvious.** UNKNOWN® is an independent digital world for discovery, interaction, creative making and experimental storytelling.
 
-## Product direction
+It is designed as a small collection of focused experiences rather than a conventional dashboard. Each department has a distinct purpose, visual language and set of working interactions.
 
-The original four-department concept has been replaced by a focused creative toolkit. The primary experience is **Studio**.
+## The four departments
 
-## Creative tools
+### 01 — Archive / Discover
+- Ten editorial field notes across design, culture, art and ideas.
+- Live text search and category filtering.
+- Full reading views with original notes and visual studies.
+- Local reading list with saved-only filtering.
+- No account required; saved items stay in the current browser.
 
-- **Poster maker** — edit headline and supporting copy, choose a canvas format and colour pairing, adjust type scale, and export a PNG.
-- **Pattern lab** — generate geometric compositions, tune pattern density, randomize variations, and export a PNG.
-- **Colour systems** — explore curated palettes, copy HEX values, and export the palette as a PNG.
-- **Type specimen** — create a typographic composition using editable text, scale, format and colour controls.
+### 02 — Playground / Interact
+Six responsive experiments:
+- Particles — pointer-responsive point field.
+- Orbit — orbital forms and pulse interaction.
+- Gravity — move the field's attractor.
+- Perspective — a shifting spatial grid.
+- Waveform — layered moving signals.
+- Lattice — a deformable geometric system.
 
-Each tool opens directly in its matching Studio mode. All rendering and PNG export happen in the browser. The current version does not require accounts, a database, or paid APIs.
+Shared controls include field intensity, motion speed, pause/resume, reseed and reset. Pointer and touch input are supported.
+
+### 03 — The Lab / Create
+Three procedural generators:
+- Orbit
+- Grid
+- Organic
+
+Adjust element count, scale, rotation and monochrome palette. Generate variations, copy colour values, reset and export PNG compositions locally.
+
+### 04 — The Unknown / Experience
+Two separate interactive worlds:
+- Form Study — a real-time Three.js / React Three Fiber 3D object with pointer response and three narrative fragments.
+- Signal Garden — a responsive field of points that reacts to pointer movement and can be reseeded.
+
+The experiences provide a clear exit and routes back to the other departments.
+
+## Studio
+A browser-based creative workspace with four modes:
+- Poster maker
+- Pattern lab
+- Colour systems
+- Type specimen
+
+Includes live canvas rendering, editable text, canvas formats, palette controls, variation, local save/restore of a setup and PNG export.
+
+## Design principles
+- Editorial black, white and restrained neutral palette.
+- Generous negative space, precise typography and subtle motion.
+- Functional controls over decorative UI.
+- Responsive layouts and reduced-motion considerations.
+- Local-first interaction: no paid API, account or backend is required for the current V1 experience.
 
 ## Technology
-
-- Next.js 15 / React 19
-- TypeScript
-- CSS
+- Next.js 15 App Router
+- React 19 and TypeScript
+- Three.js and React Three Fiber
 - HTML Canvas API
-- Lucide icons
+- CSS and Lucide icons
+- Browser localStorage for lightweight saved preferences
 
 ## Local development
 
@@ -32,14 +72,20 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Current status
+## Release and QA status
 
-The creative workspace foundation is implemented. This is an active V1, not a claim of a finished commercial-grade product. Browser testing, accessibility review, export verification across devices, and further tool refinement remain part of release QA.
+The feature roadmap is implemented at the code level. A successful Vercel build confirms compilation and static generation, but does not replace real browser testing. Before production promotion, verify all routes and controls on desktop and mobile, test keyboard navigation and reduced motion, confirm PNG exports, and test the 3D fallback on devices without WebGL support.
 
-## Principles
+## Roadmap status
 
-- Useful functionality before feature count.
-- Direct, responsive controls with immediate feedback.
-- Exportable work, not decorative mockups.
-- Local-first by default; no account required.
-- Clear, deliberate art direction without generic dashboard patterns.
+| Phase | Scope | Status |
+|---|---|---|
+| 01 | Foundation | Implemented |
+| 02 | Brand and homepage | Implemented |
+| 03 | Archive | Implemented |
+| 04 | Six Playground experiments | Implemented |
+| 05 | Three Lab generators | Implemented |
+| 06 | Two Unknown experiences | Implemented |
+| 07 | QA, optimization and release | Verification required |
+
+UNKNOWN® is an evolving creative platform. Features should only be marked production-verified after they have been tested on real devices.

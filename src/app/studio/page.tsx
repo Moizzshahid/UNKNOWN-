@@ -2,15 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Download, Shuffle, RotateCcw, Copy, Check, ArrowLeft, Sparkles } from "lucide-react";
+import { Download, Shuffle, RotateCcw, Copy, Check, ArrowLeft, Sparkles, Bookmark, History } from "lucide-react";
 
 type Mode = "poster" | "pattern" | "palette" | "type";
 const palettes = [
- ["#f2644b","#f6c85f","#f4f0e6","#263a4a","#9cb69b"],
- ["#d8e2dc","#ffe5d9","#ffcad4","#f4acb7","#9d8189"],
- ["#161925","#23395b","#406e8e","#8ea8c3","#cbf7ed"],
- ["#f7f3e8","#e6b89c","#ed9390","#8c5f66","#4b3f72"],
- ["#d9ed92","#b5e48c","#99d98c","#76c893","#52b69a"]
+ ["#f2f1eb","#171916","#a5aaa1","#d8d9d2","#73796f"],
+ ["#ffffff","#111210","#d9dad4","#8d9289","#555a53"],
+ ["#e8e9e4","#20231f","#9da39a","#c5c9c1","#6c7269"],
+ ["#f4f3ed","#343833","#b9beb5","#777e74","#d8dad3"],
+ ["#dfe1dc","#090a09","#aeb2aa","#5e645c","#f8f8f4"]
 ];
 const modes: {id:Mode;label:string;desc:string}[]=[
  {id:"poster",label:"Poster maker",desc:"Build a typographic poster."},
@@ -23,9 +23,9 @@ export default function Studio(){
  const [mode,setMode]=useState<Mode>("poster");
  const [title,setTitle]=useState("MAKE\nSOMETHING\nMATTER.");
  const [subtitle,setSubtitle]=useState("AN EXERCISE IN CREATIVE FREEDOM");
- const [bg,setBg]=useState("#f2644b");
+ const [bg,setBg]=useState("#f2f1eb");
  const [ink,setInk]=useState("#171816");
- const [accent,setAccent]=useState("#f6c85f");
+ const [accent,setAccent]=useState("#a5aaa1");
  const [density,setDensity]=useState(22);
  const [seed,setSeed]=useState(7);
  const [fontScale,setFontScale]=useState(1);
@@ -33,6 +33,7 @@ export default function Studio(){
  const [paletteIndex,setPaletteIndex]=useState(0);
  const [copied,setCopied]=useState(false);
  const [notice,setNotice]=useState("YOUR WORK STAYS IN THIS BROWSER");
+ 
  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("tool");if(requested==="poster"||requested==="pattern"||requested==="palette"||requested==="type")setMode(requested)},[]);
  const draw=useCallback(()=>{
   const c=canvas.current;if(!c)return;const ctx=c.getContext("2d");if(!ctx)return;
@@ -63,6 +64,8 @@ export default function Studio(){
   }
  },[mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex]);
  useEffect(()=>{draw()},[draw]);
+ const saveSetup=()=>{try{localStorage.setItem("unknown-studio-setup",JSON.stringify({mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex}));setNotice("SETUP SAVED IN THIS BROWSER")}catch{setNotice("COULD NOT SAVE SETUP")}};
+ const restoreSetup=()=>{try{const raw=localStorage.getItem("unknown-studio-setup");if(!raw){setNotice("NO SAVED SETUP YET");return}const v=JSON.parse(raw);if(v.mode)setMode(v.mode);if(v.title)setTitle(v.title);if(v.subtitle)setSubtitle(v.subtitle);if(v.bg)setBg(v.bg);if(v.ink)setInk(v.ink);if(v.accent)setAccent(v.accent);if(Number.isFinite(v.density))setDensity(v.density);if(Number.isFinite(v.seed))setSeed(v.seed);if(Number.isFinite(v.fontScale))setFontScale(v.fontScale);if(v.format)setFormat(v.format);if(Number.isFinite(v.paletteIndex))setPaletteIndex(v.paletteIndex);setNotice("SAVED SETUP RESTORED")}catch{setNotice("SAVED SETUP COULD NOT BE READ")}};
  const download=()=>{const c=canvas.current;if(!c)return;const a=document.createElement("a");a.download="unknown-studio-"+mode+".png";a.href=c.toDataURL("image/png");a.click();setNotice("PNG EXPORTED — READY TO USE")};
  const randomize=()=>{setSeed(s=>s+1);setPaletteIndex(p=>(p+1)%palettes.length);setNotice("NEW VARIATION GENERATED")};
  const copyPalette=async()=>{const value=palettes[paletteIndex].join(", ");try{await navigator.clipboard.writeText(value);setCopied(true);setTimeout(()=>setCopied(false),1500)}catch{setNotice(value)}};
@@ -72,12 +75,12 @@ export default function Studio(){
   <div className="studio-shell">
    <aside className="studio-sidebar"><span className="eyebrow">YOUR WORKBENCH</span>{modes.map((m,i)=><button key={m.id} className={mode===m.id?"studio-mode active":"studio-mode"} onClick={()=>setMode(m.id)}><span>0{i+1}</span><div><strong>{m.label}</strong><small>{m.desc}</small></div><b>↗</b></button>)}<div className="studio-sidebar-note"><Sparkles size={15}/><p>Start with a preset. Make a few changes. See what happens.</p></div></aside>
    <section className="studio-main">
-    <div className="studio-toolbar"><span>{modes.find(m=>m.id===mode)?.label.toUpperCase()} <i>/ LIVE PREVIEW</i></span><div><button onClick={randomize}><Shuffle size={14}/> VARIATE</button><button onClick={()=>{setSeed(7);setDensity(22);setFontScale(1);setBg("#f2644b");setInk("#171816");setAccent("#f6c85f");setPaletteIndex(0);setNotice("SETTINGS RESET")}}><RotateCcw size={14}/> RESET</button></div></div>
+    <div className="studio-toolbar"><span>{modes.find(m=>m.id===mode)?.label.toUpperCase()} <i>/ LIVE PREVIEW</i></span><div><button onClick={randomize}><Shuffle size={14}/> VARIATE</button><button onClick={saveSetup}><Bookmark size={14}/> SAVE SETUP</button><button onClick={restoreSetup}><History size={14}/> RESTORE</button><button onClick={()=>{setSeed(7);setDensity(22);setFontScale(1);setBg("#f2f1eb");setInk("#171816");setAccent("#a5aaa1");setPaletteIndex(0);setNotice("SETTINGS RESET")}}><RotateCcw size={14}/> RESET</button></div></div>
     <div className="studio-preview"><canvas ref={canvas}/><div className="preview-label">LIVE CANVAS <span>{format.toUpperCase()} / PNG</span></div></div>
     <div className="studio-status"><span><i/> {notice}</span><span>CHANGES RENDER IN REAL TIME</span></div>
    </section>
    <aside className="studio-inspector"><span className="eyebrow">ADJUSTMENTS</span>
-    {mode!=="palette"&&<><label className="control-label">CANVAS FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="portrait">Portrait / 840 × 1120</option><option value="square">Square / 900 × 900</option><option value="landscape">Landscape / 1200 × 840</option></select></label><div className="control-colors"><span>COLOUR PAIRING</span><div>{[["#f2644b","#171816","#f6c85f"],["#d9ed92","#23395b","#f4f0e6"],["#c4ade8","#2a2338","#ffb29e"],["#a8c4e3","#1d3046","#f6c85f"],["#f4f0e6","#171816","#8b9b79"]].map((p,i)=><button key={i} aria-label={"Colour set "+(i+1)} onClick={()=>{setBg(p[0]);setInk(p[1]);setAccent(p[2])}}>{p.map(c=><i key={c} style={{background:c}}/>)}</button>)}</div></div></>}
+    {mode!=="palette"&&<><label className="control-label">CANVAS FORMAT<select value={format} onChange={e=>setFormat(e.target.value)}><option value="portrait">Portrait / 840 × 1120</option><option value="square">Square / 900 × 900</option><option value="landscape">Landscape / 1200 × 840</option></select></label><div className="control-colors"><span>COLOUR PAIRING</span><div>{[["#f2f1eb","#171916","#a5aaa1"],["#ffffff","#111210","#d9dad4"],["#e8e9e4","#20231f","#9da39a"],["#f4f3ed","#343833","#b9beb5"],["#dfe1dc","#090a09","#aeb2aa"]].map((p,i)=><button key={i} aria-label={"Colour set "+(i+1)} onClick={()=>{setBg(p[0]);setInk(p[1]);setAccent(p[2])}}>{p.map(c=><i key={c} style={{background:c}}/>)}</button>)}</div></div></>}
     {(mode==="poster"||mode==="type")&&<><label className="control-label">YOUR HEADLINE<textarea value={title} onChange={e=>setTitle(e.target.value)} rows={3}/></label><label className="control-label">SMALL PRINT<input value={subtitle} onChange={e=>setSubtitle(e.target.value)}/></label><label className="control-label">TYPE SCALE <strong>{fontScale.toFixed(1)}×</strong><input type="range" min=".65" max="1.4" step=".05" value={fontScale} onChange={e=>setFontScale(Number(e.target.value))}/></label></>}
     {mode==="pattern"&&<label className="control-label">PATTERN DENSITY <strong>{density}</strong><input type="range" min="5" max="60" value={density} onChange={e=>setDensity(Number(e.target.value))}/></label>}
     {mode==="palette"&&<><div className="palette-swatches">{palettes[paletteIndex].map(c=><div key={c}><i style={{background:c}}/><span>{c}</span></div>)}</div><button className="inspector-action" onClick={randomize}><Shuffle size={14}/> GENERATE PALETTE</button><button className="inspector-action" onClick={copyPalette}>{copied?<Check size={14}/>:<Copy size={14}/>} {copied?"COPIED":"COPY HEX VALUES"}</button></>}
