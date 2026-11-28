@@ -1,2 +1,2 @@
 import Link from "next/link";
-export default function NotFound(){return <main className="not-found"><span className="eyebrow">ERROR / 404</span><h1>THIS IS<br/><em>UNCHARTED.</em></h1><p>The page you're looking for hasn't been discovered yet.</p><Link href="/">RETURN TO THE BEGINNING ↗</Link></main>}
+export default function NotFound(){return <main className="not-found"><span className="eyebrow">ERROR / 404</span><h1>THIS IS<br/><em>UNCHARTED.</em></h1><p>The page you&apos;re looking for hasn&apos;t been discovered yet.</p><Link href="/">RETURN TO THE BEGINNING ↗</Link></main>}
