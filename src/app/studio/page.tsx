@@ -21,7 +21,9 @@ const modes: {id:Mode;label:string;desc:string}[]=[
 export default function Studio(){
  const canvas=useRef<HTMLCanvasElement>(null);
  const [mode,setMode]=useState<Mode>("poster");
- const [title,setTitle]=useState("MAKE\nSOMETHING\nMATTER.");
+ const [title,setTitle]=useState("MAKE
+SOMETHING
+MATTER.");
  const [subtitle,setSubtitle]=useState("AN EXERCISE IN CREATIVE FREEDOM");
  const [bg,setBg]=useState("#f2644b");
  const [ink,setInk]=useState("#171816");
@@ -32,7 +34,8 @@ export default function Studio(){
  const [format,setFormat]=useState("portrait");
  const [paletteIndex,setPaletteIndex]=useState(0);
  const [copied,setCopied]=useState(false);
- const [notice,setNotice]=useState("YOUR WORK STAYS IN THIS BROWSER");\n const [hasSaved,setHasSaved]=useState(false);
+ const [notice,setNotice]=useState("YOUR WORK STAYS IN THIS BROWSER");
+ const [hasSaved,setHasSaved]=useState(false);
  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("tool");if(requested==="poster"||requested==="pattern"||requested==="palette"||requested==="type")setMode(requested)},[]);
  const draw=useCallback(()=>{
   const c=canvas.current;if(!c)return;const ctx=c.getContext("2d");if(!ctx)return;
@@ -54,7 +57,8 @@ export default function Studio(){
    ctx.strokeStyle=ink;ctx.globalAlpha=.28;ctx.lineWidth=2;
    for(let i=0;i<8;i++){ctx.beginPath();ctx.ellipse(W*.72,H*.23,100+i*17,35+i*12,-.6,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=1;
    ctx.fillStyle=ink;ctx.font="500 20px monospace";ctx.fillText("UNKNOWN®     /     STUDIO 001",55,65);
-   const lines=title.split("\n");const base=mode==="type"?Math.min(W,H)*.16:Math.min(W,H)*.12;
+   const lines=title.split("
+");const base=mode==="type"?Math.min(W,H)*.16:Math.min(W,H)*.12;
    ctx.font="900 "+Math.round(base*fontScale)+"px Arial";
    const lineH=base*1.05;const y=H*.48-(lines.length*lineH)/2;
    lines.forEach((line,i)=>{ctx.fillStyle=i===lines.length-1?accent:ink;ctx.fillText(line.toUpperCase(),55,y+i*lineH,W-100)});
@@ -63,7 +67,9 @@ export default function Studio(){
   }
  },[mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex]);
  useEffect(()=>{draw()},[draw]);
- const saveSetup=()=>{try{localStorage.setItem("unknown-studio-setup",JSON.stringify({mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex}));setHasSaved(true);setNotice("SETUP SAVED IN THIS BROWSER")}catch{setNotice("COULD NOT SAVE SETUP")}};\n const restoreSetup=()=>{try{const raw=localStorage.getItem("unknown-studio-setup");if(!raw){setNotice("NO SAVED SETUP YET");return}const v=JSON.parse(raw);if(v.mode)setMode(v.mode);if(v.title)setTitle(v.title);if(v.subtitle)setSubtitle(v.subtitle);if(v.bg)setBg(v.bg);if(v.ink)setInk(v.ink);if(v.accent)setAccent(v.accent);if(Number.isFinite(v.density))setDensity(v.density);if(Number.isFinite(v.seed))setSeed(v.seed);if(Number.isFinite(v.fontScale))setFontScale(v.fontScale);if(v.format)setFormat(v.format);if(Number.isFinite(v.paletteIndex))setPaletteIndex(v.paletteIndex);setNotice("SAVED SETUP RESTORED")}catch{setNotice("SAVED SETUP COULD NOT BE READ")}};\n const download=()=>{const c=canvas.current;if(!c)return;const a=document.createElement("a");a.download="unknown-studio-"+mode+".png";a.href=c.toDataURL("image/png");a.click();setNotice("PNG EXPORTED — READY TO USE")};
+ const saveSetup=()=>{try{localStorage.setItem("unknown-studio-setup",JSON.stringify({mode,title,subtitle,bg,ink,accent,density,seed,fontScale,format,paletteIndex}));setHasSaved(true);setNotice("SETUP SAVED IN THIS BROWSER")}catch{setNotice("COULD NOT SAVE SETUP")}};
+ const restoreSetup=()=>{try{const raw=localStorage.getItem("unknown-studio-setup");if(!raw){setNotice("NO SAVED SETUP YET");return}const v=JSON.parse(raw);if(v.mode)setMode(v.mode);if(v.title)setTitle(v.title);if(v.subtitle)setSubtitle(v.subtitle);if(v.bg)setBg(v.bg);if(v.ink)setInk(v.ink);if(v.accent)setAccent(v.accent);if(Number.isFinite(v.density))setDensity(v.density);if(Number.isFinite(v.seed))setSeed(v.seed);if(Number.isFinite(v.fontScale))setFontScale(v.fontScale);if(v.format)setFormat(v.format);if(Number.isFinite(v.paletteIndex))setPaletteIndex(v.paletteIndex);setNotice("SAVED SETUP RESTORED")}catch{setNotice("SAVED SETUP COULD NOT BE READ")}};
+ const download=()=>{const c=canvas.current;if(!c)return;const a=document.createElement("a");a.download="unknown-studio-"+mode+".png";a.href=c.toDataURL("image/png");a.click();setNotice("PNG EXPORTED — READY TO USE")};
  const randomize=()=>{setSeed(s=>s+1);setPaletteIndex(p=>(p+1)%palettes.length);setNotice("NEW VARIATION GENERATED")};
  const copyPalette=async()=>{const value=palettes[paletteIndex].join(", ");try{await navigator.clipboard.writeText(value);setCopied(true);setTimeout(()=>setCopied(false),1500)}catch{setNotice(value)}};
  return <main className="studio-app">
