@@ -1,23 +1,27 @@
 # UNKNOWN®
 
-An independent digital platform for discovery, interaction, creative experimentation and unusual digital experiences.
+UNKNOWN® is an independent, browser-based creative workspace. Its focus is practical: help people make visual assets, experiment with colour and typography, and export work they can use.
 
-> A space to discover, interact, create, and experience the unknown.
+## Product direction
 
-## Departments
+The original four-department concept has been replaced by a focused creative toolkit. The primary experience is **Studio**.
 
-- **Archive** — curated discoveries, references and collections.
-- **Playground** — interactive browser-based experiments.
-- **The Lab** — generative visuals and creative tools.
-- **The Unknown** — experimental stories and unexpected experiences.
+## Creative tools
 
-## Current status
+- **Poster maker** — edit headline and supporting copy, choose a canvas format and colour pairing, adjust type scale, and export a PNG.
+- **Pattern lab** — generate geometric compositions, tune pattern density, randomize variations, and export a PNG.
+- **Colour systems** — explore curated palettes, copy HEX values, and export the palette as a PNG.
+- **Type specimen** — create a typographic composition using editable text, scale, format and colour controls.
 
-Phase 01 foundation is in progress. The current implementation establishes the visual identity and responsive homepage. Department routes and their working experiences are being built in subsequent phases.
+Each tool opens directly in its matching Studio mode. All rendering and PNG export happen in the browser. The current version does not require accounts, a database, or paid APIs.
 
 ## Technology
 
-Next.js, React, TypeScript, CSS, Framer Motion, Three.js / React Three Fiber.
+- Next.js 15 / React 19
+- TypeScript
+- CSS
+- HTML Canvas API
+- Lucide icons
 
 ## Local development
 
@@ -28,12 +32,14 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Current status
+
+The creative workspace foundation is implemented. This is an active V1, not a claim of a finished commercial-grade product. Browser testing, accessibility review, export verification across devices, and further tool refinement remain part of release QA.
+
 ## Principles
 
-- Original art direction over generic templates.
-- Real interactions, never decorative fake controls.
-- Responsive and accessible by default.
-- Performance-conscious effects with reduced-motion support.
-- No paid API dependency for the initial release.
-
-See [DESIGN.md](./DESIGN.md) for the product and implementation blueprint.
+- Useful functionality before feature count.
+- Direct, responsive controls with immediate feedback.
+- Exportable work, not decorative mockups.
+- Local-first by default; no account required.
+- Clear, deliberate art direction without generic dashboard patterns.
