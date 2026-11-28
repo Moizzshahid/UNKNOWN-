@@ -1,0 +1,11 @@
+"use client";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Search } from "lucide-react";
+const entries=[
+ {id:"01",type:"FORM STUDY",title:"The language of shapes",desc:"A visual study of balance, tension and the spaces between.",tag:"Design"},
+ {id:"02",type:"DIGITAL CULTURE",title:"Interfaces as places",desc:"What changes when a screen feels less like a tool and more like a place?",tag:"Culture"},
+ {id:"03",type:"GENERATIVE ART",title:"Patterns in nature",desc:"A collection of repeating systems found in organic forms.",tag:"Art"},
+ {id:"04",type:"EXPERIMENT",title:"A slower internet",desc:"Notes on attention, intention and making room to think.",tag:"Ideas"}
+];
+export default function Archive(){const [query,setQuery]=useState("");const [tag,setTag]=useState("All");const filtered=useMemo(()=>entries.filter(e=>(tag==="All"||e.tag===tag)&&[e.title,e.desc,e.type].join(" ").toLowerCase().includes(query.toLowerCase())),[query,tag]);return <main className="subpage"><header className="subpage-top"><Link href="/" className="wordmark">UNKNOWN®</Link><Link href="/">← BACK HOME</Link></header><section className="subpage-hero"><span className="eyebrow">01 / DISCOVER</span><h1>THE <em>ARCHIVE.</em></h1><p>A growing collection of ideas, visual references and things worth a closer look.</p></section><section className="archive-tools"><label><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search the archive..." aria-label="Search archive"/></label><div>{["All","Design","Culture","Art","Ideas"].map(t=><button className={tag===t?"filter active":"filter"} key={t} onClick={()=>setTag(t)}>{t}</button>)}</div></section><section className="archive-grid">{filtered.map(e=><article className="archive-entry" key={e.id}><div className="entry-art"><span>{e.id}</span><i className={"art-shape shape-"+e.id}/><small>{e.type}</small></div><span className="eyebrow">{e.tag} / {e.id}</span><h2>{e.title}</h2><p>{e.desc}</p><span className="entry-note">EDITORIAL NOTE <ArrowUpRight size={14}/></span></article>)}</section>{filtered.length===0&&<p className="empty-state">Nothing found. Try another search.</p>}<footer className="subpage-footer">THE ARCHIVE IS ALWAYS IN PROGRESS.</footer></main>}
