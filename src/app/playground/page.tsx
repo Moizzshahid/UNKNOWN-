@@ -1,6 +1,71 @@
 "use client";
-import { useRef, useState } from "react";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { RotateCcw } from "lucide-react";
-const experiments=[{name:"PARTICLES",desc:"A field of points responds to your presence.",id:"01",hint:"Move your pointer or finger across the field."},{name:"ORBIT",desc:"A small system held together by motion.",id:"02",hint:"Move to tilt the orbital plane. Tap the centre to change its pulse."},{name:"GRAVITY",desc:"Give a field of forms a new centre of gravity.",id:"03",hint:"Click or tap anywhere to move the attractor."},{name:"PERSPECTIVE",desc:"A spatial grid that bends around your viewpoint.",id:"04",hint:"Move around the stage to shift the vanishing point."}];
-export default function Playground(){const area=useRef<HTMLDivElement>(null);const [point,setPoint]=useState({x:50,y:50});const [active,setActive]=useState(0);const [pulse,setPulse]=useState(0);const [paused,setPaused]=useState(false);const [strength,setStrength]=useState(55);const reset=()=>{setPoint({x:50,y:50});setPulse(0);setStrength(55);setPaused(false)};return <main className="playground-page"><header className="subpage-top"><Link href="/" className="wordmark">UNKNOWN®</Link><Link href="/">← BACK TO THE WORLD</Link></header><section className="subpage-hero"><span className="eyebrow">02 / INTERACT — FOUR OPEN EXPERIMENTS</span><h1>THE <em>PLAYGROUND.</em></h1><p>Small worlds, simple rules and unexpected interactions. Nothing to win. Nothing to break. Just explore what happens.</p></section><section className="playground-layout playground-layout-rich"><aside className="experiment-nav">{experiments.map((e,i)=><button key={e.id} onClick={()=>{setActive(i);reset()}} className={active===i?"experiment-choice selected":"experiment-choice"}><span>{e.id}</span><strong>{e.name}</strong><small>{e.desc}</small></button>)}<div className="experiment-instructions"><span className="eyebrow">HOW TO INTERACT</span><p>{experiments[active].hint}</p></div></aside><div className="experiment-main"><div className="experiment-stage" ref={area} onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();setPoint({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100})}} onPointerDown={e=>{if(active===2){const r=e.currentTarget.getBoundingClientRect();setPoint({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100});setPulse(p=>p+1)}else if(active===1)setPulse(p=>p+1)}}><div className={"play-field field-"+active+(paused?" is-paused":"")} style={{"--x":point.x+"%","--y":point.y+"%","--strength":strength+"%","--pulse":pulse} as React.CSSProperties}>{Array.from({length:active===0?64:active===1?5:active===2?30:14},(_,i)=><i key={i} style={{"--i":i} as React.CSSProperties}/>)}</div><div className="stage-overlay"><span>EXPERIMENT / {experiments[active].id}</span><span>LIVE INPUT&nbsp; {Math.round(point.x)} : {Math.round(point.y)}</span></div><span className="stage-caption">{active===2?"TAP TO MOVE THE FIELD":active===1?"TAP THE STAGE TO PULSE":"MOVE YOUR POINTER TO INTERACT"} ↗</span></div><div className="playground-controls"><label>FIELD INTENSITY <strong>{strength}%</strong><input type="range" min="15" max="100" value={strength} onChange={e=>setStrength(Number(e.target.value))}/></label><button onClick={()=>setPaused(v=>!v)}>{paused?"RESUME MOTION":"PAUSE MOTION"}</button><button onClick={reset}><RotateCcw size={13}/> RESET FIELD</button></div></div></section><footer className="subpage-footer">EXPERIMENTS / 001—004 <span>MOVE SLOWLY. NOTICE MORE.</span></footer></main>}
+import { Pause, Play, RotateCcw, Shuffle } from "lucide-react";
+
+const experiments = [
+  { id: "01", name: "PARTICLES", title: "A field that notices you", desc: "A cloud of points shifts around your presence. Move slowly and watch the field reorganise.", hint: "Move your pointer or finger through the field.", mode: "particles" },
+  { id: "02", name: "ORBIT", title: "A system in balance", desc: "Several bodies trace independent paths around a shared centre. Change the speed and tilt the system.", hint: "Move to tilt the plane. Tap the stage to pulse the centre.", mode: "orbit" },
+  { id: "03", name: "GRAVITY", title: "Give the field a centre", desc: "A set of forms responds to a moving attractor. Each position redraws the relationships.", hint: "Tap or click anywhere to move the attractor.", mode: "gravity" },
+  { id: "04", name: "PERSPECTIVE", title: "Space is a point of view", desc: "A constructed grid bends towards your position. The geometry changes as your viewpoint shifts.", hint: "Move around the stage to shift the vanishing point.", mode: "perspective" },
+  { id: "05", name: "WAVEFORM", title: "Make a line move", desc: "Layered signals respond to your position and intensity. A quiet gesture can reshape the whole surface.", hint: "Move horizontally to change the wave phase.", mode: "waveform" },
+  { id: "06", name: "LATTICE", title: "Order with room to move", desc: "A measured structure loosens near the pointer. Watch a rigid system become fluid.", hint: "Move across the grid to deform its geometry.", mode: "lattice" },
+];
+
+export default function Playground() {
+  const [active, setActive] = useState(0);
+  const [point, setPoint] = useState({ x: 50, y: 50 });
+  const [strength, setStrength] = useState(55);
+  const [speed, setSpeed] = useState(55);
+  const [paused, setPaused] = useState(false);
+  const [seed, setSeed] = useState(0);
+  const current = experiments[active];
+  const marks = useMemo(() => Array.from({ length: active === 0 ? 72 : active === 1 ? 9 : active === 2 ? 42 : active === 3 ? 16 : active === 4 ? 48 : 64 }, (_, i) => i), [active, seed]);
+  const reset = () => { setPoint({ x: 50, y: 50 }); setStrength(55); setSpeed(55); setPaused(false); setSeed(0); };
+  const changeExperiment = (index: number) => { setActive(index); reset(); };
+  const move = (event: React.PointerEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setPoint({ x: ((event.clientX - rect.left) / rect.width) * 100, y: ((event.clientY - rect.top) / rect.height) * 100 });
+  };
+
+  return (
+    <main className="playground-page">
+      <header className="subpage-top"><Link href="/" className="wordmark">UNKNOWN®</Link><Link href="/">← BACK TO THE WORLD</Link></header>
+      <section className="subpage-hero">
+        <span className="eyebrow">02 / INTERACT — SIX OPEN EXPERIMENTS</span>
+        <h1>THE <em>PLAYGROUND.</em></h1>
+        <p>Six small worlds. Six sets of rules. Change the conditions and see what the system does with them.</p>
+      </section>
+      <section className="playground-layout playground-layout-rich playground-v2-layout">
+        <aside className="experiment-nav">
+          {experiments.map((item, index) => (
+            <button key={item.id} onClick={() => changeExperiment(index)} className={active === index ? "experiment-choice selected" : "experiment-choice"} aria-pressed={active === index}>
+              <span>{item.id}</span><strong>{item.name}</strong><small>{item.desc}</small>
+            </button>
+          ))}
+          <div className="experiment-instructions"><span className="eyebrow">HOW TO INTERACT</span><p>{current.hint}</p></div>
+        </aside>
+        <div className="experiment-main">
+          <div className={"experiment-stage experiment-stage-v2" + (paused ? " is-paused" : "")} onPointerMove={move} onPointerDown={event => { if (active === 2 || active === 1) move(event); setSeed(value => value + 1); }} style={{ "--x": point.x + "%", "--y": point.y + "%", "--strength": strength + "%", "--speed": (1.7 - speed / 100 * 1.45) + "s", "--seed": seed } as React.CSSProperties}>
+            <div className={"play-field play-field-v2 field-" + active}>
+              {marks.map(i => <i key={i} style={{ "--i": i, "--total": marks.length } as React.CSSProperties} />)}
+              <span className="field-focus" />
+            </div>
+            <div className="stage-overlay"><span>EXPERIMENT / {current.id}</span><span>INPUT&nbsp; {Math.round(point.x)} : {Math.round(point.y)}</span></div>
+            <div className="stage-title"><span>LIVE STUDY / {String(seed).padStart(3, "0")}</span><h2>{current.title}</h2><p>{current.desc}</p></div>
+            <span className="stage-caption">{current.hint.toUpperCase()} ↗</span>
+          </div>
+          <div className="playground-controls playground-controls-v2">
+            <label>INTENSITY <strong>{strength}%</strong><input type="range" min="10" max="100" value={strength} onChange={e => setStrength(Number(e.target.value))} /></label>
+            <label>MOTION <strong>{speed}%</strong><input type="range" min="0" max="100" value={speed} onChange={e => setSpeed(Number(e.target.value))} /></label>
+            <button onClick={() => setPaused(value => !value)}>{paused ? <Play size={13} /> : <Pause size={13} />}{paused ? "RESUME" : "PAUSE"}</button>
+            <button onClick={() => setSeed(value => value + 1)}><Shuffle size={13} /> NEW FIELD</button>
+            <button onClick={reset}><RotateCcw size={13} /> RESET</button>
+          </div>
+        </div>
+      </section>
+      <footer className="subpage-footer">EXPERIMENTS / 001—006 <span>MOVE SLOWLY. NOTICE MORE.</span></footer>
+    </main>
+  );
+}
