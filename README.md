@@ -1,27 +1,28 @@
 # UNKNOWN®
+ 
+UNKNOWN® is an independent digital creative platform for discovery, interaction, creative making and experimental storytelling.
 
-UNKNOWN® is an independent, browser-based creative workspace. Its focus is practical: help people make visual assets, experiment with colour and typography, and export work they can use.
+## The four departments
 
-## Product direction
+- **Archive / Discover** — searchable editorial notes, category filters and in-page reading views.
+- **Playground / Interact** — pointer- and touch-responsive experiments with adjustable intensity, pause and reset controls.
+- **The Lab / Create** — procedural orbit, grid and organic generators with adjustable element count, scale, rotation, colour systems and PNG export.
+- **The Unknown / Experience** — an interactive 3D object and a short three-part experience with pointer response and direct fragment navigation.
 
-The original four-department concept has been replaced by a focused creative toolkit. The primary experience is **Studio**.
-
-## Creative tools
-
-- **Poster maker** — edit headline and supporting copy, choose a canvas format and colour pairing, adjust type scale, and export a PNG.
-- **Pattern lab** — generate geometric compositions, tune pattern density, randomize variations, and export a PNG.
-- **Colour systems** — explore curated palettes, copy HEX values, and export the palette as a PNG.
-- **Type specimen** — create a typographic composition using editable text, scale, format and colour controls.
-
-Each tool opens directly in its matching Studio mode. All rendering and PNG export happen in the browser. The current version does not require accounts, a database, or paid APIs.
+The **Studio** is a practical creative workspace alongside the four departments:
+- Poster maker
+- Pattern lab
+- Colour systems
+- Type specimen
+- Local save/restore of the current setup and PNG export
 
 ## Technology
 
-- Next.js 15 / React 19
-- TypeScript
-- CSS
-- HTML Canvas API
-- Lucide icons
+- Next.js 15 / React 19 / TypeScript
+- CSS and Framer Motion
+- Three.js / React Three Fiber for the 3D experience
+- HTML Canvas API for generative artwork and browser-side PNG export
+- Static TypeScript content; no account or database required for the current experience
 
 ## Local development
 
@@ -32,14 +33,15 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Current status
+## Project principles
 
-The creative workspace foundation is implemented. This is an active V1, not a claim of a finished commercial-grade product. Browser testing, accessibility review, export verification across devices, and further tool refinement remain part of release QA.
-
-## Principles
-
-- Useful functionality before feature count.
-- Direct, responsive controls with immediate feedback.
+- Useful interactions before feature count.
+- Every visible control should have a real action.
+- Responsive layouts and touch-friendly interaction.
+- Reduced-motion support for animated experiences.
 - Exportable work, not decorative mockups.
-- Local-first by default; no account required.
-- Clear, deliberate art direction without generic dashboard patterns.
+- Local-first by default; no paid APIs or account required.
+
+## Release status
+
+This is an active creative platform. Build status and browser/device QA should be checked for each release; deployment readiness alone is not a substitute for hands-on testing.
