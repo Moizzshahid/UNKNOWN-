@@ -160,14 +160,14 @@ export default function TheUnknown() {
         </div>
 
         <div className="scene-copy">
-          <span className="eyebrow">{fragment.eyebrow}</span>
+          <span className="eyebrow">{experience === 0 ? fragment.eyebrow : "A STUDY IN SIGNAL / RESPONSIVE FIELD"}</span>
           <h1 key={step}>{fragment.title}</h1>
           <p>{fragment.copy}</p>
           <button
             className="scene-next"
-            onClick={() => selectFragment((step + 1) % fragments.length)}
+            onClick={() => experience === 0 ? selectFragment((step + 1) % fragments.length) : setSignal(value => value + 1)}
           >
-            {fragment.action} <ArrowUpRight size={15} />
+            {experience === 0 ? fragment.action : "RESEED THE FIELD"} <ArrowUpRight size={15} />
           </button>
         </div>
 
