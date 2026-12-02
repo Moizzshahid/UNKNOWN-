@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Search, Sparkles, Orbit, Layers3, FlaskConical, Compass, Command } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Search, Orbit, Layers3, FlaskConical, Compass } from "lucide-react";
 
 const departments = [
   { id: "01", name: "The Archive", route: "/archive", category: "DISCOVER", description: "A considered collection of visual ideas, digital culture and references worth keeping.", action: "Browse the collection", tone: "archive", icon: Layers3, count: "FIELD NOTES & REFERENCES" },
@@ -89,7 +89,7 @@ export default function Home() {
 
     <section className="u-principles"><span className="u-micro">THE THINKING BEHIND IT</span><h2>Less performance.<br /><em>More participation.</em></h2><div className="u-principle-list"><div><b>01</b><strong>Useful by design</strong><span>Every space should give you something to do, learn or take away.</span></div><div><b>02</b><strong>Made for people</strong><span>Clear interactions, thoughtful details and room to explore at your own pace.</span></div><div><b>03</b><strong>Open by default</strong><span>No account wall. No unnecessary setup. Just get into it.</span></div></div></section>
 
-    <section className="u-closing"><span className="u-micro">THERE'S MORE THAN ONE WAY TO BEGIN</span><h2>Follow the<br /><em>interesting thing.</em></h2><Link href="/archive">TAKE A LOOK AROUND <ArrowUpRight size={15} /></Link><div className="u-closing-mark">?</div></section>
+    <section className="u-closing"><span className="u-micro">THERE&apos;S MORE THAN ONE WAY TO BEGIN</span><h2>Follow the<br /><em>interesting thing.</em></h2><Link href="/archive">TAKE A LOOK AROUND <ArrowUpRight size={15} /></Link><div className="u-closing-mark">?</div></section>
     <footer className="u-footer"><div className="u-footer-main"><Link href="/" className="u-footer-logo">UNKNOWN<sup>®</sup></Link><p>An independent digital space<br />for discovery, interaction and making.</p><div className="u-footer-links"><Link href="/archive">ARCHIVE</Link><Link href="/playground">PLAYGROUND</Link><Link href="/studio">THE LAB</Link><Link href="/unknown">THE UNKNOWN</Link><Link href="/about">ABOUT</Link></div></div><div className="u-footer-bottom"><span>© 2026 UNKNOWN®</span><span>INDEPENDENTLY MADE. ALWAYS IN PROGRESS.</span><a href="mailto:hello@unknown.studio">SAY HELLO ↗</a></div></footer>
   </main>;
 }
